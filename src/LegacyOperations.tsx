@@ -33,8 +33,8 @@ const laws = [
  ['NDPS Act, 1985','Special legislation reference'],
 ]
 const statusOptions=['Received','Under inquiry','Investigation','Closed']
-export default function LegacyOperations(){
- const [selected,setSelected]=useState('Complaints & FIR')
+export default function LegacyOperations({initialModule}:{initialModule?:string}){
+ const [selected,setSelected]=useState(initialModule || 'Complaints & FIR')
  const [records,setRecords]=useState(seed)
  const [query,setQuery]=useState('')
  const [notice,setNotice]=useState('')
@@ -49,7 +49,7 @@ export default function LegacyOperations(){
  const save=()=>{if(!subject.trim()){setNotice('Enter a subject before saving.');return}setRecords([{id:'DEMO-'+String(Date.now()).slice(-6),type:selected==='Overview'?'Complaints & FIR':selected,subject:subject.trim(),station,status:'Received',details:details.trim()||'No additional demo notes.'},...records]);setSubject('');setDetails('');setShowForm(false);setNotice('Sample record added in this browser session only.')}
  return <div className="legacy-suite">
   <section className="panel"><div className="panel-head"><div><span className="eyebrow">PORTAL MODULES · DEMO MODE</span><h2>Operations suite</h2><p>Expanded from the earlier Thane City Police Portal feature plan. All records below are synthetic and temporary.</p></div></div>
-   <div className="legacy-module-grid">{modules.map(m=>{const I=m.icon;return <button key={m.name} className={'quick '+(selected===m.name?'selected':'')} onClick={()=>{setSelected(m.name);setSelectedLaw('');setNotice('')}}><span><I size={18}/></span><b>{m.name}</b></button>})}</div>
+   {!initialModule&&<div className="legacy-module-grid">{modules.map(m=>{const I=m.icon;return <button key={m.name} className={'quick '+(selected===m.name?'selected':'')} onClick={()=>{setSelected(m.name);setSelectedLaw('');setNotice('')}}><span><I size={18}/></span><b>{m.name}</b></button>})}</div>}
   </section>
   {notice&&<div className="notice" role="status">{notice}<button onClick={()=>setNotice('')} aria-label="Dismiss"><X size={15}/></button></div>}
   {selected==='Law library'?<section className="panel"><div className="panel-head"><div><h2>Law & case-law library index</h2><p>Reference catalogue only; no PDFs or live legal search are connected.</p></div></div>{laws.map(([name,desc])=><button className="file-row" key={name} onClick={()=>setSelectedLaw(name)}><BookOpen size={19}/><span><b>{name}</b><small>{desc}</small></span></button>)}{selectedLaw&&<div className="banner"><BookOpen size={20}/><div><b>{selectedLaw}</b><p>Open the current official publication and verify amendments, commencement and applicable departmental directions before use. No document is embedded in this prototype.</p></div></div>}</section>
