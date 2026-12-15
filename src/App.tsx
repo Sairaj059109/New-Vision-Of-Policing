@@ -20,7 +20,7 @@ const desc:Record<Section,string>={'Overview':'A unified view of station operati
 
 export default function App(){
  const [active,setActive]=useState<Section>('Overview'),[entries,setEntries]=useState(initial),[query,setQuery]=useState(''),[modal,setModal]=useState(false),[notice,setNotice]=useState(''),[title,setTitle]=useState(''),[note,setNote]=useState(''),[entryType,setEntryType]=useState('Station diary'),[zone,setZone]=useState('Demo directory — unverified'),[station,setStation]=useState('Naupada Police Station'),[directory,setDirectory]=useState(loadStationDirectory),[mobile,setMobile]=useState(false)
- useEffect(()=>{const refresh=()=>setDirectory(loadStationDirectory());window.addEventListener(STATION_DIRECTORY_EVENT,refresh);return()=>window.removeEventListener(STATION_DIRECTORY_EVENT,refresh)},[])
+ useEffect(()=>{const refresh=()=>{const next=loadStationDirectory();setDirectory(next);if(next[0]){setZone(next[0].zone);setStation(next[0].stations[0]||'')}};window.addEventListener(STATION_DIRECTORY_EVENT,refresh);return()=>window.removeEventListener(STATION_DIRECTORY_EVENT,refresh)},[])
  const filtered=useMemo(()=>entries.filter(e=>[e.id,e.title,e.station,e.status].join(' ').toLowerCase().includes(query.toLowerCase())),[entries,query])
  const add=()=>{if(!title.trim()||!station){setNotice('Please enter an entry title and select a police station.');return}setEntries([{id:'DEMO-'+String(Date.now()).slice(-6),title:title.trim(),station,time:new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),status:'Draft',note:entryType+' · '+(note.trim()||'No note added.')},...entries]);setTitle('');setNote('');setModal(false);setNotice('Temporary demo entry added in this browser session.')}
 
