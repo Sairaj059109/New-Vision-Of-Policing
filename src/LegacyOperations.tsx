@@ -74,7 +74,7 @@ export default function LegacyOperations({initialModule}:{initialModule?:string}
  const [zone,setZone]=useState(()=>loadStationDirectory()[0]?.zone||'')
  const [station,setStation]=useState(()=>loadStationDirectory()[0]?.stations[0]||'')
  useEffect(()=>{const refresh=()=>{const next=loadStationDirectory();setDirectory(next);if(next[0]){setZone(next[0].zone);setStation(next[0].stations[0]||'')}};window.addEventListener(STATION_DIRECTORY_EVENT,refresh);return()=>window.removeEventListener(STATION_DIRECTORY_EVENT,refresh)},[])
- const [recordType,setRecordType]=useState('Citizen complaint intake')
+ const [recordType,setRecordType]=useState((recordOptions[initialModule||'Overview']||defaultRecordOptions)[0].value)
  const [details,setDetails]=useState('')
  const [statusFilter,setStatusFilter]=useState('All')
  const [leaveType,setLeaveType]=useState('Casual leave'),[leaveStart,setLeaveStart]=useState(''),[leaveEnd,setLeaveEnd]=useState(''),[leaveReason,setLeaveReason]=useState(''),[leaveItems,setLeaveItems]=useState<LeaveItem[]>([])
