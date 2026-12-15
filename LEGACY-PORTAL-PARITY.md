@@ -38,3 +38,12 @@ To load the exact catalogue into this prototype:
 - The law PDFs are linked to their public source files in the old repository; they are not duplicated in this repo.
 - Topic PDFs uploaded to the old private Supabase Storage bucket are not in GitHub. They require an authorised export before they can be migrated.
 - All new record changes are temporary browser-session demo data. This is not an operational police records system.
+
+
+## Section-specific demo record entry options
+
+The record-type dropdown is scoped to the selected section. Complaints & FIR includes complaint intake, NC/FIR/Zero FIR workflow references and status updates; Case & investigation includes assignment, investigation milestones, witness/evidence paperwork and charge-sheet preparation; Station registers includes station diary, NC, arrest, property, process and lost/found register indexes; Beat & patrol includes beat plans, patrol rounds, night rounds, checkpoints, incidents and handovers; Personnel & duty includes rosters, handovers, attendance, leave, training and equipment handover; Courts & compliance includes hearing dates, summons, warrants, charge-sheet deadlines, bail/remand and court-order compliance. Options are workflow templates only, not legal advice or an official records system.
+
+## Zone-wise station directory status
+
+The exact Zone 1–Zone 5 station assignments still cannot be verified from this repository source. Do not invent or label station-zone mappings as official. Import an authorised CSV from the old portal's `police_stations` table, or supply the exact list, before treating the directory as complete.
