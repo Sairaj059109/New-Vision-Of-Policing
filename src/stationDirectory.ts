@@ -1,6 +1,6 @@
 export type StationDirectoryGroup = { zone: string; stations: string[] }
 
-export const STATION_DIRECTORY_KEY = 'new-vision-policing.station-directory.v1'
+export const STATION_DIRECTORY_KEY = 'new-vision-policing.station-directory.v2'
 export const STATION_DIRECTORY_EVENT = 'new-vision-policing:station-directory-updated'
 
 // Zone/station assignments supplied by the user for the Thane Police jurisdiction.
@@ -66,7 +66,7 @@ function parseCsvLine(line: string): string[] {
 }
 
 export function parseStationDirectoryCsv(text: string): StationDirectoryGroup[] {
-  const lines = text.replace(/^\\uFEFF/, '').split(/\\r?\\n/).filter(line => line.trim())
+  const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(line => line.trim())
   if (lines.length < 2) throw new Error('CSV must contain a header and at least one station row.')
   const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase().replace(/[^a-z]/g, ''))
   const zoneIndex = headers.findIndex(h => ['zone', 'zonename', 'division', 'unit'].includes(h))
